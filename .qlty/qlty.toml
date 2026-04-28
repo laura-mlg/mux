@@ -1,0 +1,94 @@
+# This configuration was generated with the setup-qlty-toml skill.
+# For reference: https://docs.qlty.sh/qlty-toml
+config_version = "0"
+
+exclude_patterns = [
+  "*_min.*",
+  "*-min.*",
+  "*.min.*",
+  "**/.yarn/**",
+  "**/*.d.ts",
+  "**/bower_components/**",
+  "**/build/**",
+  "**/cache/**",
+  "**/deps/**",
+  "**/dist/**",
+  "**/extern/**",
+  "**/external/**",
+  "**/generated/**",
+  "**/Godeps/**",
+  "**/gradlew/**",
+  "**/mvnw/**",
+  "**/node_modules/**",
+  "**/protos/**",
+  "**/seed/**",
+  "**/target/**",
+  "**/testdata/**",
+  "**/vendor/**",
+]
+
+test_patterns = [
+  "**/test/**",
+  "**/spec/**",
+  "**/*.test.*",
+  "**/*.spec.*",
+  "**/*_test.*",
+  "**/*_spec.*",
+  "**/test_*.*",
+  "**/spec_*.*",
+]
+
+[smells]
+mode = "comment"
+
+# REQUIRED — points to the built-in Qlty plugin registry. Do not omit this block.
+[[source]]
+name = "default"
+default = true
+
+# Go linter
+[[plugin]]
+name = "golangci-lint"
+mode = "comment"
+
+# Go formatter
+[[plugin]]
+name = "gofmt"
+mode = "comment"
+
+# Security scanners
+[[plugin]]
+name = "trufflehog"
+mode = "block"
+
+[[plugin]]
+name = "osv-scanner"
+mode = "block"
+
+# disabled: no go.sum lockfile or IaC files in this repo — trivy has nothing to scan;
+# re-enable if lockfiles or Dockerfiles are added
+# [[plugin]]
+# name = "trivy"
+# mode = "block"
+# drivers = [
+#   "config",
+#   "fs-vuln",
+# ]
+
+# GitHub Actions tools
+[[plugin]]
+name = "actionlint"
+mode = "comment"
+
+[[plugin]]
+name = "zizmor"
+mode = "block"
+
+# Monitor-mode tools (observe before enforcing)
+[[plugin]]
+name = "radarlint-go"
+mode = "monitor"
+
+[[plugin]]
+name = "ripgrep"
+mode = "monitor"
