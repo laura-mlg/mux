@@ -1,0 +1,101 @@
+# This configuration was generated with the setup-qlty-toml skill.
+# For reference: https://docs.qlty.sh/qlty-toml
+config_version = "0"
+
+exclude_patterns = [
+  "*_min.*",
+  "*-min.*",
+  "*.min.*",
+  "**/.yarn/**",
+  "**/*.d.ts",
+  "**/bower_components/**",
+  "**/build/**",
+  "**/deps/**",
+  "**/dist/**",
+  "**/extern/**",
+  "**/external/**",
+  "**/generated/**",
+  "**/Godeps/**",
+  "**/gradlew/**",
+  "**/mvnw/**",
+  "**/node_modules/**",
+  "**/protos/**",
+  "**/target/**",
+  "**/vendor/**",
+]
+
+test_patterns = [
+  "**/test/**",
+  "**/spec/**",
+  "**/*.test.*",
+  "**/*.spec.*",
+  "**/*_test.*",
+  "**/*_spec.*",
+  "**/test_*.*",
+  "**/spec_*.*",
+]
+
+[smells]
+mode = "comment"
+
+# Go error-handling patterns commonly use more parameters
+[language.go.smells]
+function_parameters.threshold = 6
+
+# REQUIRED — points to the built-in Qlty plugin registry. Do not omit this block.
+[[source]]
+name = "default"
+default = true
+
+# Language linter (CI already uses golangci-lint v1.53)
+[[plugin]]
+name = "golangci-lint"
+mode = "comment"
+
+# Formatter
+[[plugin]]
+name = "gofmt"
+mode = "comment"
+
+# Security scanners
+[[plugin]]
+name = "trufflehog"
+mode = "block"
+
+[[plugin]]
+name = "osv-scanner"
+mode = "block"
+
+# trivy: config driver scans IaC/Docker/YAML; fs-vuln driver scans lockfiles for CVEs
+[[plugin]]
+name = "trivy"
+mode = "block"
+version = "0.69.2"
+drivers = [
+  "config",
+  "fs-vuln",
+]
+
+# GitHub Actions security and syntax
+[[plugin]]
+name = "zizmor"
+mode = "block"
+
+[[plugin]]
+name = "actionlint"
+mode = "comment"
+
+# Cross-language tools
+[[plugin]]
+name = "markdownlint"
+mode = "comment"
+
+# disabled: editorconfig-checker not found in local qlty plugin registry (v0.610.0)
+# [[plugin]]
+# name = "editorconfig-checker"
+# mode = "comment"
+
+# Deep code quality (monitor — can be noisy on first run)
+[[plugin]]
+name = "radarlint-go"
+mode = "monitor"
